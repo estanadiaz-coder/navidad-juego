@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Camino a la Navidad</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(#ffe6f0, #ffffff);
+  text-align: center;
+  padding: 20px;
+}
+h1 { color: #b30059; }
+.card {
+  background: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+button {
+  padding: 10px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #ff4d88;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #e6005c; }
+#score { font-size: 18px; }
+</style>
+</head>
+<body>
+
+<h1>🎄 Camino a la Navidad ✨</h1>
+<p>Juego educativo sobre la Anunciación, la Visitación y la Navidad</p>
+
+<div class="card">
+  <p id="question"></p>
+  <div id="answers"></div>
+</div>
+
+<p id="score">Puntaje: 0</p>
+
+<script>
+const questions = [
+  { q: "¿Quién anunció a María que sería la madre de Jesús?",
+    a: ["El ángel Gabriel", "José", "Moisés"], correct: 0 },
+  { q: "¿A quién visitó María durante la Visitación?",
+    a: ["A Marta", "A Isabel", "A Ana"], correct: 1 },
+  { q: "¿Dónde nació Jesús?",
+    a: ["En Jerusalén", "En Nazaret", "En Belén"], correct: 2 },
+  { q: "¿Qué expresó María al aceptar el mensaje del ángel?",
+    a: ["Miedo", "Fe y obediencia", "Enojo"], correct: 1 },
+  { q: "La Navidad celebra principalmente…",
+    a: ["El nacimiento de Jesús", "El inicio del año", "La llegada de los Reyes"], correct: 0 }
+];
+
+let score = 0;
+let current = 0;
+
+function loadQuestion() {
+  if (current >= questions.length) {
+    document.querySelector(".card").innerHTML =
+      "<h2>🎉 ¡Juego terminado! 🎉</h2><p>Puntaje final: " + score + "</p>";
+    return;
+  }
+  document.getElementById("question").textContent = questions[current].q;
+  const answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+  questions[current].a.forEach((text, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = text;
+    btn.onclick = () => checkAnswer(index);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  if (index === questions[current].correct) {
+    score++;
+    alert("✅ ¡Correcto!");
+  } else {
+    alert("❌ Incorrecto");
+  }
+  document.getElementById("score").textContent = "Puntaje: " + score;
+  current++;
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
